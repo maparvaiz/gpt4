@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello, World!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #0f172a;
+      --bg-2: #1e293b;
+      --accent: #7c3aed;
+      --glow: #22d3ee;
+      --text: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.28), transparent 40%),
+                  radial-gradient(circle at 80% 30%, rgba(34, 211, 238, 0.28), transparent 40%),
+                  linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      color: var(--text);
+      font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      width: 30vmax;
+      height: 30vmax;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.35), transparent 50%);
+      filter: blur(60px);
+      animation: float 16s ease-in-out infinite alternate;
+    }
+    .orb:nth-child(2) {
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.35), transparent 50%);
+      animation-duration: 18s;
+      animation-delay: -4s;
+    }
+    @keyframes float {
+      from { transform: translate(-10%, -10%) scale(0.9); }
+      to   { transform: translate(15%, 10%) scale(1.05); }
+    }
+    .card {
+      position: relative;
+      padding: 3rem 3.5rem;
+      border-radius: 1.5rem;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(226, 232, 240, 0.08);
+      box-shadow: 0 20px 80px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      isolation: isolate;
+    }
+    .spark {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(124, 58, 237, 0.4) 90deg, transparent 180deg, rgba(34, 211, 238, 0.4) 270deg, transparent 360deg);
+      filter: blur(28px);
+      opacity: 0.7;
+      z-index: -1;
+      animation: spin 14s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.6),
+        0 0 20px rgba(124, 58, 237, 0.5),
+        0 0 40px rgba(34, 211, 238, 0.4);
+    }
+    p {
+      margin: 1rem 0 0;
+      font-size: 1rem;
+      color: rgba(226, 232, 240, 0.8);
+      letter-spacing: 0.04em;
+    }
+    .pulse {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      background: linear-gradient(120deg, rgba(124, 58, 237, 0.22), rgba(34, 211, 238, 0.22));
+      border: 1px solid rgba(226, 232, 240, 0.12);
+      color: var(--text);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+      animation: breathe 2.8s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 10px 40px rgba(124, 58, 237, 0.28); }
+      50%      { transform: translateY(-6px) scale(1.02); box-shadow: 0 20px 60px rgba(34, 211, 238, 0.32); }
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--glow));
+      box-shadow: 0 0 16px var(--glow);
+    }
+  </style>
+</head>
+<body>
+  <div class="orb"></div>
+  <div class="orb"></div>
+  <div class="card">
+    <div class="spark"></div>
+    <h1>Hello, World</h1>
+    <p>Built to sparkle a little brighter.</p>
+    <div class="pulse">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Live and glowing</span>
+    </div>
+  </div>
+</body>
+</html>
